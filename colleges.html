@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colleges</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Hero BG transitions */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 0.7s ease;
+      opacity: 0;
+    }
+
+    .hero-bg.active {
+      opacity: 1;
+    }
+
+    /* Dark overlay */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+          rgba(0, 0, 0, 0.55) 0%,
+          rgba(0, 0, 0, 0.35) 40%,
+          rgba(0, 0, 0, 0.65) 100%);
+      z-index: 1;
+    }
+
+    /* Abbreviation text */
+    .college-abbr {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(100px, 16vw, 220px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: white;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease 0.1s, transform 0.5s ease 0.1s;
+    }
+
+    .college-abbr.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .college-name {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
+    }
+
+    .college-name.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .start-btn {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease 0.3s, transform 0.5s ease 0.3s;
+    }
+
+    .start-btn.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cards strip */
+    .cards-strip {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 0 2rem 2rem;
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      justify-content: flex-end;
+    }
+
+    .cards-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .college-card {
+      flex-shrink: 0;
+      width: 300px;
+      height: 210px;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .college-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .college-card.active {
+      border-color: white;
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
+    }
+
+    .college-card .card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.4s ease;
+    }
+
+    .college-card:hover .card-bg {
+      transform: scale(1.05);
+    }
+
+    .college-card .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 40%, rgba(0, 0, 0, 0.15) 100%);
+    }
+
+    .college-card .card-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0.75rem 1rem;
+      color: white;
+      font-weight: 600;
+      font-size: 0.85rem;
+      line-height: 1.3;
+    }
+
+    /* Nav logo area */
+    .nav-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #1a1a2e;
+      font-size: 0.7rem;
+    }
+
+    /* Scrollbar for cards on mobile */
+    @media (max-width: 768px) {
+      .cards-strip {
+        justify-content: flex-start;
+        padding: 0 1rem 1.5rem;
+      }
+
+      .college-card {
+        width: 200px;
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+
+<body class="relative bg-black">
+
+  <!-- ░░░ BACKGROUNDS ░░░ -->
+  <div id="bg-chss" class="hero-bg active"
+    style="background-image: url('assets/images/maxresdefault.jpg');"></div>
+  <div id="bg-cnms" class="hero-bg"
+    style="background-image: url('assets/images/Cnms.png');"></div>
+  <div id="bg-cive" class="hero-bg" style="background-image: url('assets/images/blogger\ 1.jpg');"></div>
+
+  <!-- ░░░ OVERLAY ░░░ -->
+  <div class="overlay"></div>
+
+  <!-- ░░░ NAV ░░░ -->
+  <nav class="relative z-40">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+
+      <!-- LOGO -->
+      <div class="flex items-center gap-3">
+
+         <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center">
+              <img src="assets/images/WhatsApp Image 2026-05-20 at 04.13.07.jpeg" alt="UdomVR Logo"
+                class="w-full h-full object-cover rounded-full" />
+            </div>
+
+          <h1 class="text-white font-semibold text-lg tracking-tight">
+            Udom Virtual Reality
+          </h1>
+
+      </div>
+
+      <!-- BUTTON -->
+      <a
+        href="category.html"
+        class="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/10 backdrop-blur-xl text-white text-sm font-medium hover:bg-white/15 transition-all duration-300"
+      >
+        Back To Entities
+      </a>
+
+    </div>
+  </nav>
+
+  <!-- ░░░ HERO CONTENT ░░░ -->
+  <div class="absolute inset-0 z-10 flex flex-col justify-center px-8 md:px-16 pb-48">
+    <div id="abbr" class="college-abbr visible">CHSS</div>
+    <div id="fullname" class="college-name visible text-white text-xl md:text-2xl font-light tracking-wide mt-1 mb-6">
+      College of Humanities and Social Science
+    </div>
+    <a id="tourBtn" href="#"
+      class="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-medium px-6 py-2.5 rounded-full w-fit transition-colors start-btn visible">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+        <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      Start Tour
+    </a>
+  </div>
+
+  <!-- ░░░ COLLEGE CARDS ░░░ -->
+  <div class="cards-strip" id="cardsStrip"></div>
+  <!-- MODAL -->
+  <div id="civeModal"
+    class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300">
+
+    <!-- HEADER -->
+    <div class="h-[76px] border-b border-white/10 bg-black/30 backdrop-blur-xl flex items-center justify-between px-6">
+
+      <div class="flex items-center gap-4">
+
+        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.5" class="w-4 h-4">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="text-white font-semibold text-sm">
+            College of Informatics and Virtual Education
+          </div>
+
+          <div class="text-white/50 text-xs">
+            3D Virtual Tour
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CLOSE -->
+      <button class="closeModal w-11 h-11 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all duration-300">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- IFRAME -->
+    <iframe id="civeIframe" class="w-full h-[calc(100vh-76px)] border-0" src=""
+      allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen></iframe>
+
+  </div>
+
+  <div id="chssModal"
+    class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300">
+
+    <!-- HEADER -->
+    <div class="h-[76px] border-b border-white/10 bg-black/30 backdrop-blur-xl flex items-center justify-between px-6">
+
+      <div class="flex items-center gap-4">
+
+        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.5" class="w-4 h-4">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="text-white font-semibold text-sm">
+            Central Administration
+          </div>
+
+          <div class="text-white/50 text-xs">
+            3D Virtual Tour
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CLOSE -->
+      <button class="closeModal w-11 h-11 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all duration-300">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- IFRAME -->
+    <iframe id="adminIframe" class="w-full h-[calc(100vh-76px)] border-0" src=""
+      allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen></iframe>
+
+  </div>
+  <div id="cnmsModal"
+    class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300">
+
+    <!-- HEADER -->
+    <div class="h-[76px] border-b border-white/10 bg-black/30 backdrop-blur-xl flex items-center justify-between px-6">
+
+      <div class="flex items-center gap-4">
+
+        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.5" class="w-4 h-4">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="text-white font-semibold text-sm">
+            Central Administration
+          </div>
+
+          <div class="text-white/50 text-xs">
+            3D Virtual Tour
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CLOSE -->
+      <button class="closeModal w-11 h-11 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all duration-300">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- IFRAME -->
+    <iframe id="adminIframe" class="w-full h-[calc(100vh-76px)] border-0" src=""
+      allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen></iframe>
+
+  </div>
+    <script>
+    // ==========================
+    // DATA
+    // ==========================
+    const colleges = [
+      {
+        id: 'chss',
+        abbr: 'CHSS',
+        name: 'College of Humanities and Social Science',
+        shortName: 'College of Humanities',
+        cardImg: 'assets/images/humanity.jpeg',
+        tour: 'https://your-kaulu-link-chss.com',
+      },
+      {
+        id: 'cnms',
+        abbr: 'CNMS',
+        name: 'College of Natural and Mathematical Sciences',
+        shortName: 'College of Natural and Ed...',
+        cardImg: 'assets/images/Cnmms bg.jpeg',
+        tour: 'https://kuula.co/share/collection/7MBYn?logo=1&card=1&info=0&fs=1&vr=1',
+      },
+      {
+        id: 'cive',
+        abbr: 'CIVE',
+        name: 'College of Informatics and Virtual Education',
+        shortName: 'College of Informatics',
+        cardImg: 'assets/images/images (1).jpeg',
+        tour: 'https://kuula.co/share/collection/7MBYn?logo=1&card=1&info=0&fs=1&vr=1',
+      },
+    ];
+ 
+    let current = 0;
+ 
+    // ==========================
+    // HERO ELEMENTS
+    // ==========================
+    const abbrEl   = document.getElementById('abbr');
+    const nameEl   = document.getElementById('fullname');
+    const tourBtn  = document.getElementById('tourBtn');
+    const strip    = document.getElementById('cardsStrip');
+ 
+    // ==========================
+    // MODALS + IFRAMES
+    // ==========================
+    const modals = {
+      chss: document.getElementById('chssModal'),
+      cnms: document.getElementById('cnmsModal'),
+      cive: document.getElementById('civeModal'),
+    };
+ 
+    const iframes = {
+      chss: document.getElementById('chssIframe'),
+      cnms: document.getElementById('cnmsIframe'),
+      cive: document.getElementById('civeIframe'),
+    };
+ 
+    // ==========================
+    // SWITCH HERO COLLEGE
+    // Cards only call this — no modal open
+    // ==========================
+    function switchCollege(index) {
+      if (index === current) return;
+ 
+      abbrEl.classList.remove('visible');
+      nameEl.classList.remove('visible');
+ 
+      const oldBg = document.getElementById(`bg-${colleges[current].id}`);
+      const newBg = document.getElementById(`bg-${colleges[index].id}`);
+ 
+      oldBg.classList.remove('active');
+      newBg.classList.add('active');
+ 
+      document.querySelectorAll('.college-card').forEach((c, i) => {
+        c.classList.toggle('active', i === index);
+      });
+ 
+      current = index;
+ 
+      setTimeout(() => {
+        abbrEl.textContent = colleges[index].abbr;
+        nameEl.textContent = colleges[index].name;
+        abbrEl.classList.add('visible');
+        nameEl.classList.add('visible');
+      }, 200);
+    }
+ 
+    // ==========================
+    // OPEN MODAL (3D TOUR)
+    // Only called by Start Tour button
+    // ==========================
+    function openModal(id) {
+      const modal   = modals[id];
+      const iframe  = iframes[id];
+      const college = colleges.find(c => c.id === id);
+ 
+      if (!modal || !iframe || !college) return;
+ 
+      iframe.src = college.tour;
+ 
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100');
+ 
+      document.body.style.overflow = 'hidden';
+    }
+ 
+    // ==========================
+    // CLOSE ALL MODALS
+    // ==========================
+    function closeAll() {
+      Object.values(modals).forEach(modal => {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modal.classList.remove('opacity-100');
+      });
+ 
+      Object.values(iframes).forEach(iframe => {
+        iframe.src = '';
+      });
+ 
+      document.body.style.overflow = '';
+    }
+ 
+    // ==========================
+    // START TOUR BUTTON
+    // Opens the modal for whichever college is currently active
+    // ==========================
+    tourBtn.addEventListener('click', () => {
+      openModal(colleges[current].id);
+    });
+ 
+    // ==========================
+    // BUILD CARDS
+    // Cards only switch the hero — they do NOT open the modal
+    // ==========================
+    colleges.forEach((col, i) => {
+      const card = document.createElement('div');
+      card.className = `college-card ${i === 0 ? 'active' : ''}`;
+ 
+      card.innerHTML = `
+        <div class="card-bg" style="background-image:url('${col.cardImg}')"></div>
+        <div class="card-overlay"></div>
+        <div class="card-label">${col.shortName}</div>
+      `;
+ 
+      // Only switch hero — modal is opened via Start Tour button
+      card.addEventListener('click', () => {
+        switchCollege(i);
+      });
+ 
+      strip.appendChild(card);
+    });
+ 
+    // ==========================
+    // AUTO SLIDER
+    // ==========================
+    let autoTimer = setInterval(() => {
+      switchCollege((current + 1) % colleges.length);
+    }, 6000);
+ 
+    strip.addEventListener('click', () => {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => {
+        switchCollege((current + 1) % colleges.length);
+      }, 6000);
+    });
+ 
+    // ==========================
+    // KEYBOARD NAV
+    // ==========================
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') switchCollege((current + 1) % colleges.length);
+      if (e.key === 'ArrowLeft')  switchCollege((current - 1 + colleges.length) % colleges.length);
+      if (e.key === 'Escape')     closeAll();
+    });
+ 
+    // ==========================
+    // CLOSE BUTTONS
+    // ==========================
+    document.querySelectorAll('.closeModal').forEach(btn => {
+      btn.addEventListener('click', closeAll);
+    });
+  </script>
+</body>
+
+</html>

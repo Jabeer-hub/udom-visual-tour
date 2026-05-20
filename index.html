@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Udom Virtual Tour</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="font-sans bg-white text-slate-900 overflow-x-hidden">
+
+
+
+  <!-- HERO -->
+  <section class="relative min-h-screen flex items-center overflow-hidden bg-[#09090f]">
+    <!-- NAVBAR -->
+    <nav id="navbar" class="absolute top-0 left-0 w-full z-50">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center">
+            <img src="assets/images/WhatsApp Image 2026-05-20 at 04.13.07.jpeg" alt="UdomVR Logo"
+              class="w-full h-full object-cover rounded-full" />
+          </div>
+
+          <span id="navBrand" class="text-white font-semibold text-[1.02rem] transition-all duration-300">
+            Udom Virtual Tour
+          </span>
+        </div>
+
+        <a href="category.html"
+          class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl mt-8 font-semibold text-sm transition-all duration-300 hover:-translate-y-1">
+          Start Tour
+        </a>
+      </div>
+    </nav>
+    <!-- Background -->
+    <div class="absolute inset-0 bg-cover bg-center opacity-40"
+      style="background-image:url('assets/images/UDOM university through the archway.png')"></div>
+
+    <!-- Radial Mask -->
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_70%_80%_at_60%_48%,transparent_38%,rgba(8,8,16,0.92)_70%)]">
+    </div>
+
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/80"></div>
+    <!-- Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
+      <div class="max-w-2xl pt-20 animate-[fadeUp_0.9s_ease] flex flex-col gap-[20px] md:gap-[30px]">
+        <h1
+          class="font-general font-[400] text-white text-left text-[46px] leading-[46px] tracking-[-1.84px] md:text-[70px] md:leading-[63px] md:tracking-[-2.8px] lg:text-[70px] lg:leading-[63px] lg:tracking-[-2.8px]">
+          Explore UDOM in Virtual Tour
+        </h1>
+        <p
+          class="font-general font-[400] lg:text-[20px] lg:leading-[26px] text-white text-left text-[18px] leading-[24px] tracking-[-0.36px] md:text-[20px] md:leading-[26px] md:tracking-[-0.4px]">
+          Explore the University of Dodoma virtually with 360-degree views,
+          navigating key campus locations from your device as if you were there.
+        </p>
+        <div class="flex justify-start items-center">
+
+          <a href="category.html"
+            class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300 hover:-translate-y-1">
+            Start Tour
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY SECTION -->
+  <section class="py-24 px-[20px] md:px-[40px] xl:px-[120px] bg-white">
+
+    <div class="text-center max-w-3xl mx-auto reveal flex flex-col gap-[32px] mb-[50px] xl:mb-[100px]">
+      <h2
+        class="font-general text-noovo-black font-[400] text-[46px] leading-[46px] tracking-[-1.84px] md:text-[60px] md:leading-[60px] md:tracking-[-2.4px] lg:text-[60px] lg:leading-[60px] lg:tracking-[-2.4px] text-center">
+        Why Visiting UDOM Virtually Matters
+      </h2>
+      <p
+        class="font-general font-[400] text-[18px] leading-[24px] tracking-[-0.36px] w-full lg:text-[20px] lg:leading-[26px] lg:tracking-[-0.4px] xl:text-[20px] xl:leading-[26px] xl:tracking-[-0.4px] opacity-80 text-center">
+        Visiting University of Dodoma virtually matters because it allows
+        prospective students and parents to explore the campus, facilities,
+        and academic environment from anywhere.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mt-16">
+
+      <!-- Card -->
+      <div
+        class="w-[calc(100vw-60px)] md:w-[calc((min(100vw,900px)-90px)/2)] first:ml-[30px] md:first:ml-[30px] last:mr-[30px] shrink-0 bg-white rounded-[20px] p-[30px] flex flex-col items-start gap-[20px] shadow-[0_2px_16px_rgba(0,0,0,0.04)] snap-center css-2vzfrq">
+        <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
+          <svg width="22" height="22" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4l3 3" />
+          </svg>
+        </div>
+
+        <h3 class="font-general font-normal text-[18px] lg:text-[20px] leading-[26px] mb-3">
+          Save Time & Cost
+        </h3>
+
+        <p
+          class="font-general lg:text-[14px] lg:leading-[18px] text-gray-500 font-[500] group-hover:translate-x-[2px] transition-all text-[14px]">
+          Explore every corner of UDOM's campus without spending money on transport.
+        </p>
+      </div>
+
+      <!-- Card -->
+      <div
+        class="w-[calc(100vw-60px)] md:w-[calc((min(100vw,900px)-90px)/2)] first:ml-[30px] md:first:ml-[30px] last:mr-[30px] shrink-0 bg-white rounded-[20px] p-[30px] flex flex-col items-start gap-[20px] shadow-[0_2px_16px_rgba(0,0,0,0.04)] snap-center css-2vzfrq">
+        <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
+          <svg width="22" height="22" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </div>
+
+        <h3 class="font-general font-normal text-[18px] lg:text-[20px] leading-[26px] mb-3">
+          Explore From Anywhere
+        </h3>
+
+        <p
+          class="font-general lg:text-[14px] lg:leading-[18px] text-gray-500 font-[500] group-hover:translate-x-[2px] transition-all text-[14px]">
+          Access the virtual tour from any device anywhere in the world.
+        </p>
+      </div>
+
+      <!-- Card -->
+      <div
+        class="w-[calc(100vw-60px)] md:w-[calc((min(100vw,900px)-90px)/2)] first:ml-[30px] md:first:ml-[30px] last:mr-[30px] shrink-0 bg-white rounded-[20px] p-[30px] flex flex-col items-start gap-[20px] shadow-[0_2px_16px_rgba(0,0,0,0.04)] snap-center css-2vzfrq">
+        <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
+          <svg width="22" height="22" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path d="M8 21h8M12 17v4" />
+          </svg>
+        </div>
+
+        <h3 class="font-general font-normal text-[18px] lg:text-[20px] leading-[26px] mb-3">
+          Immersive 360° Views
+        </h3>
+
+        <p
+          class="font-general lg:text-[14px] lg:leading-[18px] text-gray-500 font-[500] group-hover:translate-x-[2px] transition-all text-[14px]">
+          Experience lecture halls and labs in stunning 360-degree virtual tour.
+        </p>
+      </div>
+
+      <!-- Card -->
+      <div
+        class="w-[calc(100vw-60px)] md:w-[calc((min(100vw,900px)-90px)/2)] first:ml-[30px] md:first:ml-[30px] last:mr-[30px] shrink-0 bg-white rounded-[20px] p-[30px] flex flex-col items-start gap-[20px] shadow-[0_2px_16px_rgba(0,0,0,0.04)] snap-center css-2vzfrq">
+        <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
+          <svg width="22" height="22" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+          </svg>
+        </div>
+
+        <h3 class="font-general font-normal text-[18px] lg:text-[20px] leading-[26px] mb-3">
+          Informed Decisions
+        </h3>
+
+        <p
+          class="font-general lg:text-[14px] lg:leading-[18px] text-gray-500 font-[500] group-hover:translate-x-[2px] transition-all text-[14px]">
+          Help students and parents make confident enrollment decisions.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- ENTITIES -->
+  <section id="entities" class="bg-slate-50 py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center max-w-3xl mx-auto reveal flex flex-col gap-[32px]  mb-[50px] xl:mb-[100px]">
+        <h2
+          class="font-general text-noovo-black font-[400] text-[46px] leading-[46px] tracking-[-1.84px] md:text-[60px] md:leading-[60px] md:tracking-[-2.4px] lg:text-[60px] lg:leading-[60px] lg:tracking-[-2.4px] text-center">
+          Explore University Entities
+        </h2>
+        <p
+          class="font-general font-[400] text-[18px] leading-[24px] tracking-[-0.36px] w-full lg:text-[20px] lg:leading-[26px] lg:tracking-[-0.4px] xl:text-[20px] xl:leading-[26px] xl:tracking-[-0.4px] opacity-80 text-center">
+          Choose an entity below to begin your immersive virtual campus experience
+          and explore the University of Dodoma in interactive 360° virtual tour.
+        </p>
+      </div>
+
+      <!-- Row -->
+      <div class="flex flex-col lg:flex-row gap-10 justify-between py-14 border-b border-slate-200 reveal">
+
+        <div class="flex-1">
+          <h2 class="font-general font-[500] text-[#131211] text-[30px] leading-[30px] tracking-[-1.2px]">
+            Central Administration
+          </h2>
+
+          <ul class="space-y-3 mt-6 text-slate-600 text-sm">
+            <li>Main Administration Building</li>
+            <li>Vice Chancellor's Office</li>
+            <li>University Senate Hall</li>
+            <li>Student Services Centre</li>
+          </ul>
+
+          <a href="index.html"
+            class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold mt-8 transition-all duration-300 hover:-translate-y-1">
+            Explore
+          </a>
+        </div>
+
+        <div class="w-full lg:w-[240px] h-[160px] rounded-2xl overflow-hidden shadow-xl">
+          <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=400&q=80"
+            class="w-full h-full object-cover" alt="" />
+        </div>
+      </div>
+
+      <!-- Row -->
+      <div class="flex flex-col lg:flex-row gap-10 justify-between py-14 reveal">
+
+        <div class="flex-1">
+          <h2 class="font-general font-[500] text-[#131211] text-[30px] leading-[30px] tracking-[-1.2px]">
+            Colleges
+          </h2>
+
+          <ul class="space-y-3 mt-6 text-slate-600 text-sm">
+            <li>College of Informatics and Virtual Education</li>
+            <li>College of Natural and Mathematical Sciences</li>
+            <li>College of Humanities and Social Science</li>
+          </ul>
+
+          <a href="colleges.html"
+            class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold mt-8 transition-all duration-300 hover:-translate-y-1">
+            Explore
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 w-full lg:w-[240px]">
+          <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efd?w=300&q=70"
+            class="rounded-xl h-[100px] object-cover w-full">
+          <img src="https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=300&q=70"
+            class="rounded-xl h-[100px] object-cover w-full">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=300&q=70"
+            class="rounded-xl h-[100px] object-cover w-full">
+          <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=300&q=70"
+            class="rounded-xl h-[100px] object-cover w-full">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section
+    class="py-24 px-[20px] md:px-[40px] xl:px-[120px] text-center max-w-3xl mx-auto reveal flex flex-col gap-[32px] mb-[50px] xl:mb-[100px]">
+
+    <h2
+      class="font-general text-noovo-black font-[400] text-[46px] leading-[46px] tracking-[-1.84px] md:text-[60px] md:leading-[60px] md:tracking-[-2.4px] lg:text-[60px] lg:leading-[60px] lg:tracking-[-2.4px] text-center">
+      Ready to Explore UDOM?
+    </h2>
+
+    <p
+      class="font-general font-[400] text-[18px] leading-[24px] tracking-[-0.36px] w-full lg:text-[20px] lg:leading-[26px] lg:tracking-[-0.4px] xl:text-[20px] xl:leading-[26px] xl:tracking-[-0.4px] opacity-80 text-center">
+      Start your virtual campus tour today and discover everything
+      the University of Dodoma has to offer.
+    </p>
+
+    <div class="flex justify-center items-center">
+
+      <a href="category.html"
+        class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300 hover:-translate-y-1">
+        Start Tour
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-blue-600 text-white py-20 px-6">
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center">
+            <img src="assets/images/WhatsApp Image 2026-05-20 at 04.13.07.jpeg" alt="UdomVR Logo"
+              class="w-full h-full object-cover rounded-full" />
+          </div>
+
+          <span id="navBrand" class="text-white font-semibold text-[1.02rem] transition-all duration-300">
+            Udom Virtual Tour
+          </span>
+        </div>
+
+        <p class="text-white/70 text-sm leading-7">
+          The virtual tour platform for the University of Dodoma.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 class="uppercase tracking-[0.15em] text-xs font-bold text-white/70 mb-5">
+          Entities
+        </h4>
+
+        <ul class="space-y-3 text-sm text-white/80">
+          <li><a href="category.html">Central Administration</a></li>
+          <li><a href="colleges.html">Colleges</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="uppercase tracking-[0.15em] text-xs font-bold text-white/70 mb-5">
+          Colleges
+        </h4>
+
+        <ul class="space-y-3 text-sm text-white/80">
+          <li><a href="colleges.html">CIVE</a></li>
+          <li><a href="colleges.html">CNMS</a></li>
+          <li><a href="colleges.html">CHSS</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="uppercase tracking-[0.15em] text-xs font-bold text-white/70 mb-5">
+          University
+        </h4>
+
+        <ul class="space-y-3 text-sm text-white/80">
+          <li><a href="https://www.udom.ac.tz" target="_blank">UDOM Website</a></li>
+          <li><a href="#">About UdomVR</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="border-t border-white/20 mt-16 pt-8">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-5 justify-between items-center">
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center">
+              <img src="assets/images/WhatsApp Image 2026-05-20 at 04.13.07.jpeg" alt="UdomVR Logo"
+                class="w-full h-full object-cover rounded-full" />
+            </div>
+
+
+            <span class="text-sm text-white/70">
+              Udom Virtual Tour
+            </span>
+          </div>
+
+          <p class="text-xs text-white/50">
+            © 2026 University of Dodoma. All rights reserved.
+          </p>
+        </div>
+      </div>
+  </footer>
+
+
+</body>
+
+</html>
