@@ -1,95 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
-  <title>UdomVR</title>
-
-  <!-- Tailwind -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Udom Virtual Reality</title>
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
-    rel="stylesheet"
-  />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="assets/images/WhatsApp Image 2026-05-20 at 04.13.07.jpeg" />
+  <link rel="apple-touch-icon" href="assets/images/WhatsApp Image 2026-05-20 at 04.13.07.jpeg" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
         },
       },
     };
   </script>
+  <style>
+    /* Fix iframe height on mobile (iOS Safari) */
+    .modal-iframe {
+      height: calc(100vh - 60px);
+    }
+
+    @media (min-width: 640px) {
+      .modal-iframe {
+        height: calc(100vh - 76px);
+      }
+    }
+  </style>
 </head>
 
 <body class="font-sans bg-slate-950 overflow-x-hidden overflow-y-auto">
 
   <!-- BACKGROUND -->
-  <div
-    class="absolute inset-0 bg-cover bg-center scale-100"
-    style="background-image:url('assets/images/University of Dodoma in a tiny planet.png')"
-  ></div>
+  <div class="fixed inset-0 bg-cover bg-center"
+    style="background-image:url('assets/images/University of Dodoma in a tiny planet.png')"></div>
 
   <!-- OVERLAY -->
-  <div class="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/40 to-slate-950/90"></div>
+  <div class="fixed inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/40 to-slate-950/90"></div>
 
   <!-- RADIAL -->
-  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(15,23,42,0.15)_0%,rgba(2,6,23,0.82)_70%,rgba(2,6,23,0.98)_100%)]"></div>
+  <div
+    class="fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(15,23,42,0.15)_0%,rgba(2,6,23,0.82)_70%,rgba(2,6,23,0.98)_100%)]">
+  </div>
 
   <!-- NAVBAR -->
   <nav class="relative z-40">
-    <div class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6
+                flex items-center justify-between">
 
       <!-- LOGO -->
-      <div class="flex items-center gap-3">
-
-         <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center">
-              <img src="assets/images/WhatsApp Image 2026-05-20 at 04.13.07.jpeg" alt="UdomVR Logo"
-                class="w-full h-full object-cover rounded-full" />
-            </div>
-
-          <h1 class="text-white font-semibold text-lg tracking-tight">
-            Udom Virtual Reality
-          </h1>
-
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="w-8 h-8 rounded-full bg-white flex items-center
+                    justify-center flex-shrink-0 overflow-hidden">
+          <img src="assets/images/WhatsApp Image 2026-05-20 at 04.13.07.jpeg" alt="UdomVR Logo"
+            class="w-full h-full object-cover rounded-full" />
+        </div>
+        <h1 class="text-white font-semibold text-base sm:text-lg tracking-tight
+                   leading-none">
+          Udom Virtual Reality
+        </h1>
       </div>
 
-      <!-- BUTTON -->
-      <a
-        href="index.html"
-        class="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/10 backdrop-blur-xl text-white text-sm font-medium hover:bg-white/15 transition-all duration-300"
-      >
-        Back Home
+      <!-- BACK BUTTON — visible on all sizes -->
+      <a href="index.html" class="flex items-center gap-1.5 sm:gap-2
+                px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full
+                bg-white/10 border border-white/10 backdrop-blur-xl
+                text-white text-xs sm:text-sm font-medium
+                hover:bg-white/15 transition-all duration-300">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5"
+          viewBox="0 0 24 24">
+          <path d="M19 12H5M12 5l-7 7 7 7" />
+        </svg>
+        <span class="hidden xs:inline sm:inline">Back Home</span>
+        <span class="sm:hidden">Back</span>
       </a>
 
     </div>
   </nav>
 
   <!-- MAIN -->
-  <main class="relative z-20 min-h-screen flex items-center justify-center px-6 py-4">
+  <main class="relative z-20 min-h-screen flex items-center justify-center
+               px-4 sm:px-6 py-8 sm:py-10">
 
     <div class="w-full max-w-6xl">
 
       <!-- TITLE -->
-      <div class="text-center flex flex-col gap-[20px] md:gap-[30px] mb-[50px] xl:mb-[100px]">
+      <div class="text-center flex flex-col gap-4 sm:gap-5 mb-10 sm:mb-14 xl:mb-20">
 
-        <h1 class="font-general font-[400] text-white text-center text-[46px] leading-[46px] tracking-[-1.84px] md:text-[70px] md:leading-[63px] md:tracking-[-2.8px] lg:text-[70px] lg:leading-[63px] lg:tracking-[-2.8px]">
-          Explore University <br>
-          <span class="text-white/65">
-            Entities in Virtual Tour
-          </span>
+        <h1 class="font-normal text-white text-center tracking-tight leading-tight" style="font-size:clamp(2rem, 6vw, 4.375rem);
+                   letter-spacing:clamp(-0.04rem, -0.04em, -0.175rem);
+                   line-height:clamp(2rem, 6vw, 3.9375rem)">
+          Explore University<br />
+          <span class="text-white/65">Entities in Virtual Tour</span>
         </h1>
 
-        <p class="font-general font-[400] lg:text-[20px] lg:leading-[26px] text-white text-[18px] leading-[24px] tracking-[-0.36px] md:text-[20px] md:leading-[26px] md:tracking-[-0.4px]">
+        <p class="text-white font-normal leading-relaxed mx-auto max-w-xl
+                  text-sm sm:text-base lg:text-lg tracking-tight">
           Choose an entity below to begin your immersive virtual campus
           experience with interactive 360° exploration.
         </p>
@@ -97,232 +108,224 @@
       </div>
 
       <!-- CARDS -->
-   <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 lg:gap-8
+                  max-w-5xl mx-auto">
 
-  <!-- CARD 1 -->
-  <div
-    id="adminCard"
-    class="group relative min-h-[420px] rounded-[28px] overflow-hidden border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:border-white/20"
-  >
+        <!-- CARD 1 — Central Administration -->
+        <div id="adminCard" class="group relative rounded-[20px] sm:rounded-[28px] overflow-hidden
+                 border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl
+                 cursor-pointer transition-all duration-500
+                 hover:-translate-y-2 hover:border-white/20
+                 min-h-[300px] sm:min-h-[360px] lg:min-h-[420px]">
 
-    <!-- BG -->
-    <div
-      class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-      style="background-image:url('assets/images/Admin.jpeg')"
-    ></div>
+          <!-- BG -->
+          <div class="absolute inset-0 bg-cover bg-center
+                      transition-transform duration-700 group-hover:scale-110"
+            style="background-image:url('assets/images/Admin.jpeg')"></div>
 
-    <!-- OVERLAY -->
-    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+          <!-- OVERLAY -->
+          <div class="absolute inset-0 bg-gradient-to-t
+                      from-slate-950 via-slate-950/40 to-transparent"></div>
 
-    <!-- CONTENT -->
-    <div class="relative z-10 h-full flex flex-col justify-between p-8 min-h-[420px]">
+          <!-- CONTENT -->
+          <div class="relative z-10 h-full flex flex-col justify-between
+                      p-5 sm:p-7 lg:p-8
+                      min-h-[300px] sm:min-h-[360px] lg:min-h-[420px]">
 
-      <!-- TOP -->
-      <div class="flex items-start justify-between">
+            <!-- TOP -->
+            <div class="flex items-start justify-between">
+              <div class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full
+                          bg-white/10 border border-white/10 backdrop-blur-xl
+                          text-[10px] sm:text-[11px] uppercase tracking-[0.18em]
+                          text-white/70">
+                Administration
+              </div>
+              <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full
+                          bg-white/10 border border-white/10 backdrop-blur-xl
+                          flex items-center justify-center
+                          opacity-0 translate-y-2 scale-90
+                          group-hover:opacity-100 group-hover:translate-y-0
+                          group-hover:scale-100 transition-all duration-300">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
 
-        <div class="px-4 py-2 rounded-full bg-white/10 border border-white/10 backdrop-blur-xl text-[11px] uppercase tracking-[0.18em] text-white/70">
-          Administration
+            <!-- BOTTOM -->
+            <div>
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold
+                         text-white tracking-tight">
+                Central Administration
+              </h2>
+              <p class="mt-3 sm:mt-4 text-white/65 leading-relaxed
+                        text-xs sm:text-sm max-w-sm">
+                Explore the main administration building, senate hall,
+                student services, and executive offices in immersive VR.
+              </p>
+            </div>
+
+          </div>
         </div>
 
-        <div class="w-11 h-11 rounded-full bg-white/10 border border-white/10 backdrop-blur-xl flex items-center justify-center opacity-0 translate-y-2 scale-90 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-300">
-          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
+        <!-- CARD 2 — Colleges -->
+        <div id="collegesCard" class="group relative rounded-[20px] sm:rounded-[28px] overflow-hidden
+                 border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl
+                 cursor-pointer transition-all duration-500
+                 hover:-translate-y-2 hover:border-white/20
+                 min-h-[300px] sm:min-h-[360px] lg:min-h-[420px]">
+
+          <!-- BG -->
+          <div class="absolute inset-0 bg-cover bg-center
+                      transition-transform duration-700 group-hover:scale-110"
+            style="background-image:url('assets/images/Collegestudent.jpeg')"></div>
+
+          <!-- OVERLAY -->
+          <div class="absolute inset-0 bg-gradient-to-t
+                      from-slate-950 via-slate-950/40 to-transparent"></div>
+
+          <!-- CONTENT -->
+          <div class="relative z-10 h-full flex flex-col justify-between
+                      p-5 sm:p-7 lg:p-8
+                      min-h-[300px] sm:min-h-[360px] lg:min-h-[420px]">
+
+            <!-- TOP -->
+            <div class="flex items-start justify-between">
+              <div class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full
+                          bg-white/10 border border-white/10 backdrop-blur-xl
+                          text-[10px] sm:text-[11px] uppercase tracking-[0.18em]
+                          text-white/70">
+                Academics
+              </div>
+              <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full
+                          bg-white/10 border border-white/10 backdrop-blur-xl
+                          flex items-center justify-center
+                          opacity-0 translate-y-2 scale-90
+                          group-hover:opacity-100 group-hover:translate-y-0
+                          group-hover:scale-100 transition-all duration-300">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5"
+                  viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- BOTTOM -->
+            <div>
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold
+                         text-white tracking-tight">
+                Colleges
+              </h2>
+              <p class="mt-3 sm:mt-4 text-white/65 leading-relaxed
+                        text-xs sm:text-sm max-w-sm">
+                Discover lecture halls, laboratories, libraries,
+                and academic spaces across different colleges at UDOM.
+              </p>
+            </div>
+
+          </div>
         </div>
 
       </div>
-
-      <!-- BOTTOM -->
-      <div>
-        <h2 class="text-3xl font-semibold text-white tracking-tight">
-          Central Administration
-        </h2>
-
-        <p class="mt-4 text-white/65 leading-7 text-sm max-w-sm">
-          Explore the main administration building, senate hall,
-          student services, and executive offices in immersive VR.
-        </p>
-      </div>
-
     </div>
-  </div>
-
-  <!-- CARD 2 -->
-  <div
-    id="collegesCard"
-    class="group relative min-h-[420px] rounded-[28px] overflow-hidden border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:border-white/20"
-  >
-
-    <!-- BG -->
-    <div
-      class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-      style="background-image:url('assets/images/Collegestudent.jpeg')"
-    ></div>
-
-    <!-- OVERLAY -->
-    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-
-    <!-- CONTENT -->
-    <div class="relative z-10 h-full flex flex-col justify-between p-8 min-h-[420px]">
-
-      <!-- TOP -->
-      <div class="flex items-start justify-between">
-
-        <div class="px-4 py-2 rounded-full bg-white/10 border border-white/10 backdrop-blur-xl text-[11px] uppercase tracking-[0.18em] text-white/70">
-          Academics
-        </div>
-
-        <div class="w-11 h-11 rounded-full bg-white/10 border border-white/10 backdrop-blur-xl flex items-center justify-center opacity-0 translate-y-2 scale-90 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-300">
-          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </div>
-
-      </div>
-
-      <!-- BOTTOM -->
-      <div>
-        <h2 class="text-3xl font-semibold text-white tracking-tight">
-          Colleges
-        </h2>
-
-        <p class="mt-4 text-white/65 leading-7 text-sm max-w-sm">
-          Discover lecture halls, laboratories, libraries,
-          and academic spaces across different colleges at UDOM.
-        </p>
-      </div>
-
-    </div>
-  </div>
-
-</div>
-
-    </div>
-
   </main>
 
-  <!-- MODAL -->
-  <div
-    id="adminModal"
-    class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300"
-  >
+
+  <!-- ════════════════════════════════════
+       MODAL — Central Administration
+  ════════════════════════════════════ -->
+  <div id="adminModal" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl
+              opacity-0 pointer-events-none transition-all duration-300">
 
     <!-- HEADER -->
-    <div class="h-[76px] border-b border-white/10 bg-black/30 backdrop-blur-xl flex items-center justify-between px-6">
+    <div class="h-[60px] sm:h-[76px] border-b border-white/10 bg-black/30
+                backdrop-blur-xl flex items-center justify-between px-4 sm:px-6">
 
-      <div class="flex items-center gap-4">
-
-        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#0f172a"
-            stroke-width="2.5"
-            class="w-4 h-4"
-          >
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-            <path d="M2 17l10 5 10-5"/>
-            <path d="M2 12l10 5 10-5"/>
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white flex items-center
+                    justify-center flex-shrink-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.5" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
           </svg>
         </div>
-
-        <div>
-          <div class="text-white font-semibold text-sm">
+        <div class="min-w-0">
+          <p class="text-white font-semibold text-xs sm:text-sm truncate">
             Central Administration
-          </div>
-
-          <div class="text-white/50 text-xs">
-            3D Virtual Tour
-          </div>
+          </p>
+          <p class="text-white/50 text-[10px] sm:text-xs">3D Virtual Tour</p>
         </div>
-
       </div>
 
       <!-- CLOSE -->
-      <button
-        id="closeModal"
-        class="w-11 h-11 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all duration-300"
-      >
-        <svg
-          class="w-5 h-5 text-white"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          viewBox="0 0 24 24"
-        >
-          <path d="M6 18L18 6M6 6l12 12"/>
+      <button id="closeModal" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/5 hover:bg-white/10
+               border border-white/10 flex items-center justify-center
+               flex-shrink-0 ml-3 transition-all duration-300">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5"
+          viewBox="0 0 24 24">
+          <path d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
 
     </div>
+
     <!-- IFRAME -->
-<iframe  id="adminIframe" class="w-full h-[calc(100vh-76px)] border-0"  allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen scrolling="no" src="https://kuula.co/share/collection/7MBYn?logo=1&card=1&info=0&logosize=40&fs=1&vr=1&zoom=1&initload=0&thumbs=1" allowfullscreen></iframe>
-   
+    <iframe id="adminIframe" class="modal-iframe w-full border-0" src=""
+      allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen scrolling="no"></iframe>
 
   </div>
+
 
   <!-- SCRIPT -->
   <script>
     const adminCard = document.getElementById('adminCard');
     const collegesCard = document.getElementById('collegesCard');
-
     const adminModal = document.getElementById('adminModal');
     const adminIframe = document.getElementById('adminIframe');
-
     const closeModal = document.getElementById('closeModal');
 
     const ADMIN_3D_URL =
       'https://kuula.co/share/collection/7MBYn?logo=1&card=1&info=0&logosize=40&fs=1&vr=1&zoom=1&initload=0&thumbs=1';
 
-    // OPEN MODAL
+    /* ── Fix iframe height on resize (iOS Safari) ── */
+    function fixIframeHeight() {
+      const headerH = window.innerWidth < 640 ? 60 : 76;
+      adminIframe.style.height = (window.innerHeight - headerH) + 'px';
+    }
+    window.addEventListener('resize', fixIframeHeight);
+    fixIframeHeight();
+
+    /* ── Open modal ── */
     adminCard.addEventListener('click', () => {
       adminIframe.src = ADMIN_3D_URL;
-
-      adminModal.classList.remove(
-        'opacity-0',
-        'pointer-events-none'
-      );
-
+      adminModal.classList.remove('opacity-0', 'pointer-events-none');
       adminModal.classList.add('opacity-100');
-
       document.body.style.overflow = 'hidden';
     });
 
-    // CLOSE MODAL
+    /* ── Close modal ── */
     closeModal.addEventListener('click', () => {
-
-      adminModal.classList.add(
-        'opacity-0',
-        'pointer-events-none'
-      );
-
+      adminModal.classList.add('opacity-0', 'pointer-events-none');
       adminModal.classList.remove('opacity-100');
-
       document.body.style.overflow = '';
-
-      setTimeout(() => {
-        adminIframe.src = '';
-      }, 300);
-
+      setTimeout(() => { adminIframe.src = ''; }, 300);
     });
 
-    // ESCAPE CLOSE
-    document.addEventListener('keydown', (e) => {
-
-      if (
-        e.key === 'Escape' &&
-        adminModal.classList.contains('opacity-100')
-      ) {
+    /* ── Escape key ── */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && adminModal.classList.contains('opacity-100')) {
         closeModal.click();
       }
-
     });
 
-    // COLLEGES PAGE
+    /* ── Colleges navigation ── */
     collegesCard.addEventListener('click', () => {
       window.location.href = 'colleges.html';
     });
   </script>
 
 </body>
+
 </html>

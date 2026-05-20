@@ -4,22 +4,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Colleges</title>
+  <title>UDOM Virtual Reality</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
     rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="assets/images/WhatsApp Image 2026-05-20 at 04.13.07.jpeg" />
+  <link rel="apple-touch-icon" href="assets/images/WhatsApp Image 2026-05-20 at 04.13.07.jpeg" />
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
     body {
       font-family: 'DM Sans', sans-serif;
-      overflow: hidden;
-      height: 100vh;
     }
 
-    /* Hero BG transitions */
+    /* ── BG transitions ── */
     .hero-bg {
       position: absolute;
       inset: 0;
@@ -33,21 +29,10 @@
       opacity: 1;
     }
 
-    /* Dark overlay */
-    .overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom,
-          rgba(0, 0, 0, 0.55) 0%,
-          rgba(0, 0, 0, 0.35) 40%,
-          rgba(0, 0, 0, 0.65) 100%);
-      z-index: 1;
-    }
-
-    /* Abbreviation text */
+    /* ── Abbreviation ── */
     .college-abbr {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(100px, 16vw, 220px);
+      font-size: clamp(72px, 16vw, 220px);
       line-height: 1;
       letter-spacing: -0.02em;
       color: white;
@@ -83,7 +68,7 @@
       transform: translateY(0);
     }
 
-    /* Cards strip */
+    /* ── Cards strip ── */
     .cards-strip {
       position: absolute;
       bottom: 0;
@@ -102,6 +87,7 @@
       display: none;
     }
 
+    /* ── College card ── */
     .college-card {
       flex-shrink: 0;
       width: 300px;
@@ -154,85 +140,90 @@
       line-height: 1.3;
     }
 
-    /* Nav logo area */
-    .nav-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: #1a1a2e;
-      font-size: 0.7rem;
-    }
-
-    /* Scrollbar for cards on mobile */
-    @media (max-width: 768px) {
+    /* ── Mobile card size ── */
+    @media (max-width: 640px) {
       .cards-strip {
         justify-content: flex-start;
-        padding: 0 1rem 1.5rem;
+        padding: 0 1rem 1.25rem;
       }
 
       .college-card {
-        width: 200px;
-        height: 150px;
+        width: 180px;
+        height: 130px;
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 768px) {
+      .college-card {
+        width: 220px;
+        height: 160px;
       }
     }
   </style>
 </head>
 
-<body class="relative bg-black">
+<body class="relative bg-black h-screen overflow-hidden">
 
-  <!-- ░░░ BACKGROUNDS ░░░ -->
-  <div id="bg-chss" class="hero-bg active"
-    style="background-image: url('assets/images/maxresdefault.jpg');"></div>
-  <div id="bg-cnms" class="hero-bg"
-    style="background-image: url('assets/images/Cnms.png');"></div>
-  <div id="bg-cive" class="hero-bg" style="background-image: url('assets/images/blogger\ 1.jpg');"></div>
+  <!-- ── BACKGROUNDS ── -->
+  <div id="bg-chss" class="hero-bg active" style="background-image:url('assets/images/maxresdefault.jpg')"></div>
+  <div id="bg-cnms" class="hero-bg" style="background-image:url('assets/images/Cnms.png')"></div>
+  <div id="bg-cive" class="hero-bg" style="background-image:url('assets/images/blogger 1.jpg')"></div>
 
-  <!-- ░░░ OVERLAY ░░░ -->
-  <div class="overlay"></div>
+  <!-- ── OVERLAY ── -->
+  <div class="absolute inset-0 z-[1]
+              bg-gradient-to-b from-black/55 via-black/35 to-black/65"></div>
 
-  <!-- ░░░ NAV ░░░ -->
+  <!-- ── NAV ── -->
   <nav class="relative z-40">
-    <div class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 sm:py-6
+                flex items-center justify-between">
 
-      <!-- LOGO -->
-      <div class="flex items-center gap-3">
-
-         <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center">
-              <img src="assets/images/WhatsApp Image 2026-05-20 at 04.13.07.jpeg" alt="UdomVR Logo"
-                class="w-full h-full object-cover rounded-full" />
-            </div>
-
-          <h1 class="text-white font-semibold text-lg tracking-tight">
-            Udom Virtual Reality
-          </h1>
-
+      <!-- Logo -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center
+                    overflow-hidden flex-shrink-0">
+          <img src="assets/images/WhatsApp Image 2026-05-20 at 04.13.07.jpeg" alt="UdomVR Logo"
+            class="w-full h-full object-cover rounded-full" />
+        </div>
+        <h1 class="text-white font-semibold text-base sm:text-lg tracking-tight
+                   leading-none">
+          Udom Virtual Reality
+        </h1>
       </div>
 
-      <!-- BUTTON -->
-      <a
-        href="category.html"
-        class="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/10 backdrop-blur-xl text-white text-sm font-medium hover:bg-white/15 transition-all duration-300"
-      >
-        Back To Entities
+      <!-- Back button -->
+      <a href="category.html" class="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full
+                bg-white/10 border border-white/10 backdrop-blur-xl
+                text-white text-xs sm:text-sm font-medium
+                hover:bg-white/15 transition-all duration-300">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5"
+          viewBox="0 0 24 24">
+          <path d="M19 12H5M12 5l-7 7 7 7" />
+        </svg>
+        <span class="hidden xs:inline">Back To Entities</span>
+        <span class="xs:hidden">Back</span>
       </a>
 
     </div>
   </nav>
 
-  <!-- ░░░ HERO CONTENT ░░░ -->
-  <div class="absolute inset-0 z-10 flex flex-col justify-center px-8 md:px-16 pb-48">
+  <!-- ── HERO CONTENT ── -->
+  <div class="absolute inset-0 z-10 flex flex-col justify-center
+              px-5 sm:px-8 md:px-16
+              pb-52 sm:pb-60 md:pb-56">
+
     <div id="abbr" class="college-abbr visible">CHSS</div>
-    <div id="fullname" class="college-name visible text-white text-xl md:text-2xl font-light tracking-wide mt-1 mb-6">
+
+    <div id="fullname" class="college-name visible text-white font-light tracking-wide mt-1 mb-5 sm:mb-6
+                text-base sm:text-xl md:text-2xl max-w-xs sm:max-w-sm md:max-w-none">
       College of Humanities and Social Science
     </div>
-    <a id="tourBtn" href="#"
-      class="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-medium px-6 py-2.5 rounded-full w-fit transition-colors start-btn visible">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+    <a id="tourBtn" href="#" class="start-btn visible inline-flex items-center gap-2
+              bg-blue-500 hover:bg-blue-600 text-white font-medium
+              px-5 sm:px-6 py-2.5 rounded-full w-fit
+              text-sm sm:text-base transition-colors">
+      <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
         <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
@@ -240,146 +231,128 @@
     </a>
   </div>
 
-  <!-- ░░░ COLLEGE CARDS ░░░ -->
+  <!-- ── CARDS STRIP ── -->
   <div class="cards-strip" id="cardsStrip"></div>
-  <!-- MODAL -->
-  <div id="civeModal"
-    class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300">
 
-    <!-- HEADER -->
-    <div class="h-[76px] border-b border-white/10 bg-black/30 backdrop-blur-xl flex items-center justify-between px-6">
 
-      <div class="flex items-center gap-4">
+  <!-- ════════════════════════════════════════
+       MODALS
+  ════════════════════════════════════════ -->
 
-        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.5" class="w-4 h-4">
+  <!-- CIVE Modal -->
+  <div id="civeModal" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl
+              opacity-0 pointer-events-none transition-all duration-300">
+    <div class="h-[60px] sm:h-[76px] border-b border-white/10 bg-black/30
+                backdrop-blur-xl flex items-center justify-between px-4 sm:px-6">
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white flex items-center
+                    justify-center flex-shrink-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.5" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
             <path d="M12 2L2 7l10 5 10-5-10-5z" />
             <path d="M2 17l10 5 10-5" />
             <path d="M2 12l10 5 10-5" />
           </svg>
         </div>
-
-        <div>
-          <div class="text-white font-semibold text-sm">
+        <div class="min-w-0">
+          <p class="text-white font-semibold text-xs sm:text-sm truncate">
             College of Informatics and Virtual Education
-          </div>
-
-          <div class="text-white/50 text-xs">
-            3D Virtual Tour
-          </div>
+          </p>
+          <p class="text-white/50 text-[10px] sm:text-xs">3D Virtual Tour</p>
         </div>
-
       </div>
-
-      <!-- CLOSE -->
-      <button class="closeModal w-11 h-11 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all duration-300">
-        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <button class="closeModal w-9 h-9 sm:w-11 sm:h-11 rounded-full
+                     bg-white/5 hover:bg-white/10 border border-white/10
+                     flex items-center justify-center flex-shrink-0 ml-3
+                     transition-all duration-300">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5"
+          viewBox="0 0 24 24">
           <path d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
-
     </div>
-
-    <!-- IFRAME -->
-    <iframe id="civeIframe" class="w-full h-[calc(100vh-76px)] border-0" src=""
+    <iframe id="civeIframe" class="w-full border-0" style="height:calc(100vh - 60px)" src=""
       allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen></iframe>
-
   </div>
 
-  <div id="chssModal"
-    class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300">
-
-    <!-- HEADER -->
-    <div class="h-[76px] border-b border-white/10 bg-black/30 backdrop-blur-xl flex items-center justify-between px-6">
-
-      <div class="flex items-center gap-4">
-
-        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.5" class="w-4 h-4">
+  <!-- CHSS Modal -->
+  <div id="chssModal" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl
+              opacity-0 pointer-events-none transition-all duration-300">
+    <div class="h-[60px] sm:h-[76px] border-b border-white/10 bg-black/30
+                backdrop-blur-xl flex items-center justify-between px-4 sm:px-6">
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white flex items-center
+                    justify-center flex-shrink-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.5" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
             <path d="M12 2L2 7l10 5 10-5-10-5z" />
             <path d="M2 17l10 5 10-5" />
             <path d="M2 12l10 5 10-5" />
           </svg>
         </div>
-
-        <div>
-          <div class="text-white font-semibold text-sm">
-            Central Administration
-          </div>
-
-          <div class="text-white/50 text-xs">
-            3D Virtual Tour
-          </div>
+        <div class="min-w-0">
+          <p class="text-white font-semibold text-xs sm:text-sm truncate">
+            College of Humanities and Social Science
+          </p>
+          <p class="text-white/50 text-[10px] sm:text-xs">3D Virtual Tour</p>
         </div>
-
       </div>
-
-      <!-- CLOSE -->
-      <button class="closeModal w-11 h-11 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all duration-300">
-        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <button class="closeModal w-9 h-9 sm:w-11 sm:h-11 rounded-full
+                     bg-white/5 hover:bg-white/10 border border-white/10
+                     flex items-center justify-center flex-shrink-0 ml-3
+                     transition-all duration-300">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5"
+          viewBox="0 0 24 24">
           <path d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
-
     </div>
-
-    <!-- IFRAME -->
-    <iframe id="adminIframe" class="w-full h-[calc(100vh-76px)] border-0" src=""
+    <iframe id="chssIframe" class="w-full border-0" style="height:calc(100vh - 60px)" src=""
       allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen></iframe>
-
   </div>
-  <div id="cnmsModal"
-    class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300">
 
-    <!-- HEADER -->
-    <div class="h-[76px] border-b border-white/10 bg-black/30 backdrop-blur-xl flex items-center justify-between px-6">
-
-      <div class="flex items-center gap-4">
-
-        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.5" class="w-4 h-4">
+  <!-- CNMS Modal -->
+  <div id="cnmsModal" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl
+              opacity-0 pointer-events-none transition-all duration-300">
+    <div class="h-[60px] sm:h-[76px] border-b border-white/10 bg-black/30
+                backdrop-blur-xl flex items-center justify-between px-4 sm:px-6">
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white flex items-center
+                    justify-center flex-shrink-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.5" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
             <path d="M12 2L2 7l10 5 10-5-10-5z" />
             <path d="M2 17l10 5 10-5" />
             <path d="M2 12l10 5 10-5" />
           </svg>
         </div>
-
-        <div>
-          <div class="text-white font-semibold text-sm">
-            Central Administration
-          </div>
-
-          <div class="text-white/50 text-xs">
-            3D Virtual Tour
-          </div>
+        <div class="min-w-0">
+          <p class="text-white font-semibold text-xs sm:text-sm truncate">
+            College of Natural and Mathematical Sciences
+          </p>
+          <p class="text-white/50 text-[10px] sm:text-xs">3D Virtual Tour</p>
         </div>
-
       </div>
-
-      <!-- CLOSE -->
-      <button class="closeModal w-11 h-11 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all duration-300">
-        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <button class="closeModal w-9 h-9 sm:w-11 sm:h-11 rounded-full
+                     bg-white/5 hover:bg-white/10 border border-white/10
+                     flex items-center justify-center flex-shrink-0 ml-3
+                     transition-all duration-300">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5"
+          viewBox="0 0 24 24">
           <path d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
-
     </div>
-
-    <!-- IFRAME -->
-    <iframe id="adminIframe" class="w-full h-[calc(100vh-76px)] border-0" src=""
+    <iframe id="cnmsIframe" class="w-full border-0" style="height:calc(100vh - 60px)" src=""
       allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen></iframe>
-
   </div>
-    <script>
-    // ==========================
-    // DATA
-    // ==========================
+
+
+  <!-- ── SCRIPT ── -->
+  <script>
     const colleges = [
       {
         id: 'chss',
         abbr: 'CHSS',
         name: 'College of Humanities and Social Science',
-        shortName: 'College of Humanities',
+        shortName: 'College of Humanities and Social Science',
         cardImg: 'assets/images/humanity.jpeg',
         tour: 'https://your-kaulu-link-chss.com',
       },
@@ -387,9 +360,9 @@
         id: 'cnms',
         abbr: 'CNMS',
         name: 'College of Natural and Mathematical Sciences',
-        shortName: 'College of Natural and Ed...',
+        shortName: 'College of Natural and Mathematical Sciences',
         cardImg: 'assets/images/Cnmms bg.jpeg',
-        tour: 'https://kuula.co/share/collection/7MBYn?logo=1&card=1&info=0&fs=1&vr=1',
+        tour: '',
       },
       {
         id: 'cive',
@@ -400,54 +373,42 @@
         tour: 'https://kuula.co/share/collection/7MBYn?logo=1&card=1&info=0&fs=1&vr=1',
       },
     ];
- 
+
     let current = 0;
- 
-    // ==========================
-    // HERO ELEMENTS
-    // ==========================
-    const abbrEl   = document.getElementById('abbr');
-    const nameEl   = document.getElementById('fullname');
-    const tourBtn  = document.getElementById('tourBtn');
-    const strip    = document.getElementById('cardsStrip');
- 
-    // ==========================
-    // MODALS + IFRAMES
-    // ==========================
+
+    const abbrEl = document.getElementById('abbr');
+    const nameEl = document.getElementById('fullname');
+    const tourBtn = document.getElementById('tourBtn');
+    const strip = document.getElementById('cardsStrip');
+
     const modals = {
       chss: document.getElementById('chssModal'),
       cnms: document.getElementById('cnmsModal'),
       cive: document.getElementById('civeModal'),
     };
- 
+
     const iframes = {
       chss: document.getElementById('chssIframe'),
       cnms: document.getElementById('cnmsIframe'),
       cive: document.getElementById('civeIframe'),
     };
- 
-    // ==========================
-    // SWITCH HERO COLLEGE
-    // Cards only call this — no modal open
-    // ==========================
+
+    /* ── Switch hero ── */
     function switchCollege(index) {
       if (index === current) return;
- 
+
       abbrEl.classList.remove('visible');
       nameEl.classList.remove('visible');
- 
-      const oldBg = document.getElementById(`bg-${colleges[current].id}`);
-      const newBg = document.getElementById(`bg-${colleges[index].id}`);
- 
-      oldBg.classList.remove('active');
-      newBg.classList.add('active');
- 
+
+      document.getElementById(`bg-${colleges[current].id}`).classList.remove('active');
+      document.getElementById(`bg-${colleges[index].id}`).classList.add('active');
+
       document.querySelectorAll('.college-card').forEach((c, i) => {
         c.classList.toggle('active', i === index);
       });
- 
+
       current = index;
- 
+
       setTimeout(() => {
         abbrEl.textContent = colleges[index].abbr;
         nameEl.textContent = colleges[index].name;
@@ -455,101 +416,81 @@
         nameEl.classList.add('visible');
       }, 200);
     }
- 
-    // ==========================
-    // OPEN MODAL (3D TOUR)
-    // Only called by Start Tour button
-    // ==========================
+
+    /* ── Open modal ── */
     function openModal(id) {
-      const modal   = modals[id];
-      const iframe  = iframes[id];
+      const modal = modals[id];
+      const iframe = iframes[id];
       const college = colleges.find(c => c.id === id);
- 
       if (!modal || !iframe || !college) return;
- 
+
       iframe.src = college.tour;
- 
       modal.classList.remove('opacity-0', 'pointer-events-none');
       modal.classList.add('opacity-100');
- 
       document.body.style.overflow = 'hidden';
     }
- 
-    // ==========================
-    // CLOSE ALL MODALS
-    // ==========================
+
+    /* ── Close all modals ── */
     function closeAll() {
-      Object.values(modals).forEach(modal => {
-        modal.classList.add('opacity-0', 'pointer-events-none');
-        modal.classList.remove('opacity-100');
+      Object.values(modals).forEach(m => {
+        m.classList.add('opacity-0', 'pointer-events-none');
+        m.classList.remove('opacity-100');
       });
- 
-      Object.values(iframes).forEach(iframe => {
-        iframe.src = '';
-      });
- 
+      Object.values(iframes).forEach(f => { f.src = ''; });
       document.body.style.overflow = '';
     }
- 
-    // ==========================
-    // START TOUR BUTTON
-    // Opens the modal for whichever college is currently active
-    // ==========================
-    tourBtn.addEventListener('click', () => {
+
+    /* ── Start Tour button ── */
+    tourBtn.addEventListener('click', e => {
+      e.preventDefault();
       openModal(colleges[current].id);
     });
- 
-    // ==========================
-    // BUILD CARDS
-    // Cards only switch the hero — they do NOT open the modal
-    // ==========================
+
+    /* ── Build cards ── */
     colleges.forEach((col, i) => {
       const card = document.createElement('div');
       card.className = `college-card ${i === 0 ? 'active' : ''}`;
- 
       card.innerHTML = `
         <div class="card-bg" style="background-image:url('${col.cardImg}')"></div>
         <div class="card-overlay"></div>
         <div class="card-label">${col.shortName}</div>
       `;
- 
-      // Only switch hero — modal is opened via Start Tour button
-      card.addEventListener('click', () => {
-        switchCollege(i);
-      });
- 
+      card.addEventListener('click', () => switchCollege(i));
       strip.appendChild(card);
     });
- 
-    // ==========================
-    // AUTO SLIDER
-    // ==========================
+
+    /* ── Auto-cycle ── */
     let autoTimer = setInterval(() => {
       switchCollege((current + 1) % colleges.length);
     }, 6000);
- 
+
     strip.addEventListener('click', () => {
       clearInterval(autoTimer);
-      autoTimer = setInterval(() => {
-        switchCollege((current + 1) % colleges.length);
-      }, 6000);
+      autoTimer = setInterval(() => switchCollege((current + 1) % colleges.length), 6000);
     });
- 
-    // ==========================
-    // KEYBOARD NAV
-    // ==========================
+
+    /* ── Keyboard ── */
     document.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight') switchCollege((current + 1) % colleges.length);
-      if (e.key === 'ArrowLeft')  switchCollege((current - 1 + colleges.length) % colleges.length);
-      if (e.key === 'Escape')     closeAll();
+      if (e.key === 'ArrowLeft') switchCollege((current - 1 + colleges.length) % colleges.length);
+      if (e.key === 'Escape') closeAll();
     });
- 
-    // ==========================
-    // CLOSE BUTTONS
-    // ==========================
+
+    /* ── Close buttons ── */
     document.querySelectorAll('.closeModal').forEach(btn => {
       btn.addEventListener('click', closeAll);
     });
+
+    /* ── Fix iframe height on resize (iOS Safari) ── */
+    function fixIframeHeight() {
+      const vh = window.innerHeight;
+      const headerH = window.innerWidth < 640 ? 60 : 76;
+      document.querySelectorAll('[id$="Iframe"]').forEach(iframe => {
+        iframe.style.height = (vh - headerH) + 'px';
+      });
+    }
+    window.addEventListener('resize', fixIframeHeight);
+    fixIframeHeight();
   </script>
 </body>
 
